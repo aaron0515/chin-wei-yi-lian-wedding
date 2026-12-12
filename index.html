@@ -71,7 +71,7 @@
 <body class="bg-oatmeal text-charcoal antialiased selection:bg-mutedgold/20 selection:text-darkgold">
 
     <!-- Top Navigation Bar (Responsive for Mobile & Desktop) -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-warmborder/60 transition-all duration-300">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-warmborder/60 transition-all duration-300">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <a href="#" class="font-garamond text-sm sm:text-lg tracking-[0.18em] sm:tracking-[0.25em] text-darkgold uppercase nowrap-text font-semibold">
                 CHIN-WEI & YI-LIAN
@@ -94,11 +94,11 @@
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="pt-26 sm:pt-28 pb-24 max-w-3xl mx-auto px-4 sm:px-8">
+    <!-- Main Container (Fixed top padding: pt-28 so header never overlaps content) -->
+    <main class="pt-28 pb-24 max-w-3xl mx-auto px-4 sm:px-8">
 
         <!-- Hero Section & Cover Photo -->
-        <section class="text-center pt-4 pb-14 sm:pb-16 fade-in">
+        <section class="text-center pt-2 pb-14 sm:pb-16 fade-in">
             <span class="text-xs uppercase tracking-[0.35em] text-darkgold block mb-3 font-garamond font-medium">Save Our Date</span>
             <h1 class="text-2xl sm:text-4xl font-light tracking-wide text-charcoal mb-3 sm:mb-4 font-serifTC">
                 許晉瑋 & 陳沂蓮 的婚禮
@@ -121,9 +121,9 @@
                     </div>
                 </div>
 
-                <!-- Download Cover Photo Button -->
+                <!-- Save Hero Photo to Album Button -->
                 <button type="button" 
-                        onclick="downloadRawImage('https://i.postimg.cc/WpBx7mk2/S-504111108.jpg', '許晉瑋與陳沂蓮_婚紗照.jpg', this)"
+                        onclick="saveRawImageToAlbum('https://i.postimg.cc/WpBx7mk2/S-504111108.jpg', '許晉瑋與陳沂蓮_婚紗照.jpg', this)"
                         class="inline-flex items-center justify-center bg-softbeige/90 text-darkgold border border-warmborder px-5 py-2.5 rounded-full text-xs tracking-[0.2em] hover:bg-darkgold hover:text-white transition shadow-xs font-medium">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -312,7 +312,7 @@
                         </div>
                     </div>
                     <button type="button" 
-                            onclick="downloadInvitationCard('invitation-front', '許晉瑋與陳沂蓮_電子喜帖封面.png', this)"
+                            onclick="saveInvitationCardToAlbum('invitation-front', '許晉瑋與陳沂蓮_電子喜帖封面.png', this)"
                             class="w-full inline-flex items-center justify-center bg-softbeige text-darkgold border border-warmborder px-5 py-3.5 sm:py-3 rounded-2xl text-xs tracking-[0.18em] hover:bg-darkgold hover:text-white transition shadow-xs font-medium">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -381,7 +381,7 @@
                         </div>
                     </div>
                     <button type="button" 
-                            onclick="downloadInvitationCard('invitation-back', '許晉瑋與陳沂蓮_電子喜帖內頁資訊.png', this)"
+                            onclick="saveInvitationCardToAlbum('invitation-back', '許晉瑋與陳沂蓮_電子喜帖內頁資訊.png', this)"
                             class="w-full inline-flex items-center justify-center bg-softbeige text-darkgold border border-warmborder px-5 py-3.5 sm:py-3 rounded-2xl text-xs tracking-[0.18em] hover:bg-darkgold hover:text-white transition shadow-xs font-medium">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -395,6 +395,24 @@
 
     </main>
 
+    <!-- Long-Press Save Image Modal (For Mobile / LINE Browser so guests can save directly to Photos) -->
+    <div id="save-image-modal" class="fixed inset-0 z-[100] hidden bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeSaveModal(event)">
+        <div class="bg-[#FDFBF7] rounded-3xl max-w-sm w-full p-5 text-center shadow-2xl border border-warmborder space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium tracking-[0.2em] text-darkgold">長按圖片即可存入相簿</span>
+                <button type="button" onclick="closeSaveModal()" class="w-8 h-8 rounded-full bg-softbeige text-charcoal flex items-center justify-center hover:bg-darkgold hover:text-white transition">
+                    ✕
+                </button>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-warmborder bg-softbeige max-h-[65vh] flex items-center justify-center">
+                <img id="modal-preview-img" src="" alt="長按儲存圖片" class="max-h-[62vh] w-auto object-contain select-all">
+            </div>
+            <p class="text-xs text-stonegray leading-relaxed">
+                👆 請用手指<strong class="text-charcoal font-medium">「長按上方圖片」</strong><br>選擇<strong class="text-charcoal font-medium">「儲存圖片」</strong>即可直接存進手機相簿！
+            </p>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="bg-softbeige/70 border-t border-warmborder/80 py-12 text-center text-stonegray text-xs tracking-wider">
         <div class="max-w-4xl mx-auto px-6 space-y-3">
@@ -406,8 +424,22 @@
 
     <!-- Interactive JavaScript -->
     <script>
-        function isLineBrowser() {
-            return /Line\//i.test(navigator.userAgent);
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Line\//i.test(navigator.userAgent);
+        }
+
+        function openSaveModal(imgSrc) {
+            const modal = document.getElementById('save-image-modal');
+            const previewImg = document.getElementById('modal-preview-img');
+            previewImg.src = imgSrc;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSaveModal() {
+            const modal = document.getElementById('save-image-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
         }
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -441,48 +473,70 @@
             updateCountdown();
         });
 
-        // Download High-Resolution Hero Photo
-        async function downloadRawImage(imageUrl, filename, btnElement) {
-            if (isLineBrowser()) {
-                alert('您目前使用 LINE 內建瀏覽器，可以直接在上方婚紗照上「長按圖片 → 儲存圖片」，或點右上角選單「以預設瀏覽器開啟」下載原圖！');
-                return;
+        // Helper: Share via Mobile Native Share Sheet (allows direct "Save Image" to Photos) or fallback
+        async function shareOrSaveBlob(blob, filename, fallbackUrl) {
+            const file = new File([blob], filename, { type: blob.type || 'image/png' });
+
+            // Try Mobile Native Share Sheet first (iOS Safari / Android Chrome -> "Save Image" goes directly to Photos)
+            if (isMobileDevice() && navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: filename
+                    });
+                    return true;
+                } catch (err) {
+                    // If user cancelled share sheet, do nothing
+                    if (err.name === 'AbortError') return true;
+                }
             }
 
+            // On Mobile / LINE where Web Share isn't supported, show Long-Press Modal so guest can save directly to Photos
+            if (isMobileDevice()) {
+                openSaveModal(fallbackUrl);
+                return true;
+            }
+
+            // On Desktop, trigger standard file download
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(blobUrl);
+            return true;
+        }
+
+        // Save High-Resolution Hero Photo to Phone Album
+        async function saveRawImageToAlbum(imageUrl, filename, btnElement) {
             const labelSpan = btnElement.querySelector('span');
             const originalText = labelSpan.textContent;
 
             try {
-                labelSpan.textContent = '原圖下載中...';
+                labelSpan.textContent = '準備圖片中...';
                 btnElement.disabled = true;
 
                 const response = await fetch(imageUrl, { mode: 'cors' });
                 if (!response.ok) throw new Error('Network response was not ok');
                 const blob = await response.blob();
-                const blobUrl = URL.createObjectURL(blob);
-
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(blobUrl);
+                await shareOrSaveBlob(blob, filename, imageUrl);
             } catch (error) {
-                console.error('Raw image download fallback:', error);
-                window.open(imageUrl, '_blank', 'noopener,noreferrer');
+                console.error('Save hero image fallback:', error);
+                if (isMobileDevice()) {
+                    openSaveModal(imageUrl);
+                } else {
+                    window.open(imageUrl, '_blank', 'noopener,noreferrer');
+                }
             } finally {
                 labelSpan.textContent = originalText;
                 btnElement.disabled = false;
             }
         }
 
-        // Render and Download Digital Wedding Invitation Card as PNG
-        async function downloadInvitationCard(elementId, filename, btnElement) {
-            if (isLineBrowser()) {
-                alert('您目前使用 LINE 內建瀏覽器，無法自動下載圖檔。\n\n您可以直接「手機截圖」保存喜帖，或點右上角選單「以預設瀏覽器開啟」後下載高畫質圖檔！');
-                return;
-            }
-
+        // Render and Save Digital Wedding Invitation Card to Phone Album
+        async function saveInvitationCardToAlbum(elementId, filename, btnElement) {
             const card = document.getElementById(elementId);
             const labelSpan = btnElement.querySelector('span');
             const originalText = labelSpan.textContent;
@@ -499,14 +553,10 @@
                 });
 
                 const dataUrl = canvas.toDataURL('image/png');
-                const link = document.createElement('a');
-                link.href = dataUrl;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                const blob = await (await fetch(dataUrl)).blob();
+                await shareOrSaveBlob(blob, filename, dataUrl);
             } catch (error) {
-                console.error('Download failed:', error);
+                console.error('Card render failed:', error);
                 alert('圖檔產生時發生問題，您也可以直接手機截圖保存喜帖卡片！');
             } finally {
                 labelSpan.textContent = originalText;
